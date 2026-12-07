@@ -13,7 +13,7 @@ import { ImageService } from 'src/app/service/image.service';
 import { CommonService } from 'src/app/service/common.service';
 import { CryptoService } from 'src/app/service/crypto.service';
 import { NgxGalleryImage } from 'ngx-gallery-9';
-const PHOTO_START_URL='https://image.peralummoottilkudumbayogam.org/.netlify/images?url=/gallery/'
+const PHOTO_START_URL='https://raw.githubusercontent.com/jobyywilson/peralummoottil-resource/main/gallery/'
 @Component({
   selector: 'app-d3-org-chart',
   templateUrl: './d3-org-chart.component.html',
@@ -567,7 +567,7 @@ export class D3OrgChartComponent implements OnInit, OnChanges {
       this.commonService.doGet(`.netlify/functions/taggedPhotos?memberId=${memberId}`).subscribe((taggedPhotos) => {
         let responseData = this.cryptoService.decryptAndParse(taggedPhotos.data)
         let items = []
-        let end_url ='&h=320&fit=contain'
+        let end_url =''
         for (let info of responseData) {
           items.push({
             big:PHOTO_START_URL+info.photos.big_photo_end_url,
