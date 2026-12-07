@@ -92,7 +92,7 @@ export class MemberSearchComponent {
       for (let item of this.memberList) {
         let nameAndCode =item.name + item.nodeId;
         if (nameAndCode.toLowerCase().indexOf(this.term.toLowerCase()) !== -1) {
-          item.profilePic = `https://raw.githubusercontent.com/jobyywilson/peralummoottil-resource/main/${item.nodeId}.png`
+          item.profilePic = `https://image.peralummoottilkudumbayogam.org/${item.nodeId}.png`
           tempData.push(item);
           index++;
         }

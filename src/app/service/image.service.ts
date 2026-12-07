@@ -40,13 +40,13 @@ public getUserPhotoUrl(userId:string){
         let profilePic = defaultPic
         let spousePic =  defaultPic
         if(photoName){
-            profilePic = "https://raw.githubusercontent.com/jobyywilson/peralummoottil-resource/main/"+photoName;
+            profilePic = "https://image.peralummoottilkudumbayogam.org/"+photoName;
         }
         if(spousePhotoName){
-          spousePic = "https://raw.githubusercontent.com/jobyywilson/peralummoottil-resource/main/"+spousePhotoName;
+          spousePic = "https://image.peralummoottilkudumbayogam.org/"+spousePhotoName;
         }
         else if(userId.endsWith("S") && photoName){
-          spousePic = "https://raw.githubusercontent.com/jobyywilson/peralummoottil-resource/main/"+photoName;
+          spousePic = "https://image.peralummoottilkudumbayogam.org/"+photoName;
         }
         else{
           spousePic = DEFAULT_PROFILE_PIC;

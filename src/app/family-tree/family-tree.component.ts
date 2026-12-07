@@ -41,7 +41,7 @@ export class FamilyTreeComponent implements OnInit {
     //     this.data[index]._expanded= true
     //     this.data[index].bornOn = this.data[index].bornOn;
     //     if(this.data[index] && this.data[index].profilePic){
-    //       this.data[index].profilePic = "https://raw.githubusercontent.com/jobyywilson/peralummoottil-resource/main/"+this.data[index].nodeId+".jpg";
+    //       this.data[index].profilePic = "https://image.peralummoottilkudumbayogam.org/"+this.data[index].nodeId+".jpg";
     //     }else{
     //       this.data[index].profilePic = "assets/img/user.png";
     //     }
