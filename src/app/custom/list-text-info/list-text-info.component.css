@@ -1,21 +1,9 @@
-.listInfo{
-    display: grid;
-}
-#show-more{
-    color: #00008B;
-    cursor: pointer;
-}
-.link{
-    color: #00008B !important;
-    cursor: pointer;
-    font-size: .875rem!important;
-}
-.disable-link{
-    color: black !important;
-    font-size: .875rem!important;
-}
-.main-link{
-    margin-bottom: 5px;
-    display: flex;
-    align-items: center;
-}
+.listInfo { display: grid; gap: 5px; }
+#show-more { justify-self: start; padding: 0; border: 0; background: transparent; color: #386347; font: inherit; cursor: pointer; }
+.relationship-link { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; font: inherit; }
+.link { color: #386347; cursor: pointer; font-size: .875rem; }
+.disable-link { color: #34483d; font-size: .875rem; }
+.relationship-link img { border-radius: 50%; object-fit: cover; background: #ededed; flex-shrink: 0; }
+.relationship-name { flex: 1; }
+.relationship-arrow { margin-left: auto; }
+.main-link { display: flex; align-items: center; }

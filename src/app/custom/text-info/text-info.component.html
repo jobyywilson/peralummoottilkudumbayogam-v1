@@ -1,5 +1,5 @@
 <p>{{ truncatedText }}
-    <a class="show-more" *ngIf="text && hasTextMoreThanLimit" (click)="toggleText()">Show {{ showMore ? 'less' : 'more' }}</a>
+    <button type="button" class="show-more" *ngIf="text && hasTextMoreThanLimit" [attr.aria-expanded]="showMore" (click)="toggleText()">Show {{ showMore ? 'less' : 'more' }}</button>
 
 </p>
 <span *ngIf="showMore && text">{{ remainingText }}

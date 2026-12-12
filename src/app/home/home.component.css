@@ -9,12 +9,13 @@
 
 .hero {
   position: relative;
-  min-height: min(820px, 92vh);
+  padding: 0;
+  min-height: 0;
   margin-top: 92px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: #17372a;
+  background: #d4b485;
 }
 
 .hero-image,
@@ -26,10 +27,11 @@
 }
 
 .hero-image {
-  object-fit: cover;
-  object-position: center;
-  filter: saturate(0.78) contrast(1.05);
-  transform: scale(1.01);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .hero-shade {
@@ -447,7 +449,7 @@
 .memorial-copy > span i { margin-left: 5px; }
 
 @media (max-width: 1030px) {
-  .hero { min-height: 720px; margin-top: 76px; }
+  .hero { margin-top: 76px; }
   .hero h1 { max-width: 660px; }
   .heritage-grid { min-height: 130px; }
   .heritage-item { padding: 10px 18px; flex-direction: column; gap: 5px; }
@@ -459,7 +461,7 @@
 
 @media (max-width: 800px) {
   .page-shell { width: min(100% - 32px, 1200px); }
-  .hero { min-height: 0; height: clamp(300px, 62vw, 520px); }
+  .hero { min-height: 0; height: auto; }
   .hero-image { object-position: center center; }
   .story-section, .quick-links-section, .updates-section, .remembrance-section { padding: 82px 0; }
   .story-grid { grid-template-columns: 1fr; }
@@ -474,7 +476,7 @@
 
 @media (max-width: 580px) {
   .page-shell { width: calc(100% - 32px); }
-  .hero { height: clamp(240px, 62vw, 360px); }
+  .hero { height: auto; }
   .heritage-grid { padding: 22px 0; grid-template-columns: repeat(2, 1fr); }
   .heritage-item { padding: 16px 12px; border-right: 1px solid rgba(255, 255, 255, 0.13); }
   .heritage-item:nth-child(2) { border-right: 0; }

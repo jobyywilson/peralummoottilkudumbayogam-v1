@@ -378,9 +378,11 @@ export class D3OrgChartComponent implements OnInit, OnChanges {
         d3.select(arr[index])
 
           .attr('stroke', (d: any) =>
-            _this.getParentPair(d.data)?.color || (d.data._upToTheRootHighlighted ? '#14760D' : '#bab4a2')
+            _this.getParentPair(d.data)?.color || (d.data._upToTheRootHighlighted ? '#365b47' : '#b7bfb0')
           )
-          .attr("stroke-width", (d: any) => '3px')
+          .attr("stroke-width", (d: any) => d.data._upToTheRootHighlighted ? '3px' : '2px')
+          .attr("stroke-linecap", "round")
+          .attr("stroke-linejoin", "round")
 
       })
 
@@ -424,27 +426,31 @@ export class D3OrgChartComponent implements OnInit, OnChanges {
           spouses.push({ name: 'Spouse', nodeId: `${d.data.nodeId}S`, profilePic: d.data.spousePic });
         }
         const cardHeight = d.height;
-        const people = [{ name: d.data.name, profilePic: d.data.profilePic }, ...spouses];
+        const people = [{ name: d.data.name, nodeId: d.data.nodeId, profilePic: d.data.profilePic }, ...spouses];
         const cards = people.map((person: any, index: number) => {
           const first = index === 0;
-          const color = first ? '#40556c' : _this.familyColors[(index - 1) % _this.familyColors.length];
+          const color = first ? '#365b47' : _this.familyColors[(index - 1) % _this.familyColors.length];
           const columnWidth = d.familyColumns?.[index] || _this.cardWidth;
-          return `<div style="width:${columnWidth}px;flex:0 0 ${columnWidth}px;display:flex;justify-content:center;"><div ${first ? 'id="main-node"' : `class="spouse-card" data-spouse-index="${index - 1}"`}
-            style="box-sizing:border-box;flex:0 0 ${_this.cardWidth}px;width:${_this.cardWidth}px;height:${cardHeight}px;
-              background:white;border:1px solid #dce1e5;border-top:3px solid ${color};border-radius:12px;
-              box-shadow:0 2px 6px rgb(0 0 0 / 10%);cursor:${first || person.nodeId ? 'pointer' : 'default'};">
-            <div style="height:88px;display:flex;justify-content:center;align-items:center;">
-              <img alt="" src="${_this.escapeCardText(_this.imageService.getUserPhotos(person.profilePic))}"
-                style="border-radius:100px;width:72px;height:72px;background:#ededed;" />
+          const interactive = first || !!person.nodeId;
+          const highlighted = first && (d.data._highlighted || d.data._upToTheRootHighlighted);
+          const name = _this.escapeCardText(person.name || 'Name not recorded');
+          return `<div style="width:${columnWidth}px;flex:0 0 ${columnWidth}px;display:flex;justify-content:center;">
+            <div ${first ? 'id="main-node"' : `class="spouse-card" data-spouse-index="${index - 1}"`}>
+              <${interactive ? 'button type="button"' : 'div'} class="family-person${highlighted ? ' family-person--highlighted' : ''}"
+                ${interactive ? `aria-label="View profile of ${name}"` : ''} title="${name}"
+                style="--person-accent:${color};width:${_this.cardWidth}px;height:${cardHeight}px;">
+                <span class="family-person__portrait">
+                  <img alt="" src="${_this.escapeCardText(_this.imageService.getUserPhotos(person.profilePic))}" />
+                </span>
+                <span class="family-person__name">${name}</span>
+                <span class="family-person__footer">${interactive ? 'View profile <span aria-hidden="true">&#8599;</span>' : 'Family record'}</span>
+              </${interactive ? 'button' : 'div'}>
             </div>
-            <div style="padding:0 8px;overflow-wrap:anywhere;font-size:14px;line-height:18px;color:#202b36;text-align:center;font-weight:600;">
-              ${_this.escapeCardText(person.name)}
-            </div>
-          </div></div>`;
+          </div>`;
         }).join('');
         const partnerLine = spouses.length ? `<svg class="partner-connector" aria-label="Partners of ${_this.escapeCardText(d.data.name)}" width="${d.width}" height="${cardHeight}"
           style="position:absolute;left:0;top:0;pointer-events:none;overflow:visible;">
-          <path d="M ${_this.getCardCenter(d, 0)} ${cardHeight / 2} H ${_this.getCardCenter(d, people.length - 1)}" fill="none" stroke="#b7c0c8" stroke-width="2" />
+          <path d="M ${_this.getCardCenter(d, 0)} ${cardHeight / 2} H ${_this.getCardCenter(d, people.length - 1)}" fill="none" stroke="#a7b4a7" stroke-width="2" />
         </svg>` : '';
         return `<div style="position:relative;width:${d.width}px;height:${d.height}px;">${partnerLine}<div style="position:relative;display:flex;gap:${_this.cardGap}px;">${cards}</div></div>`;
 

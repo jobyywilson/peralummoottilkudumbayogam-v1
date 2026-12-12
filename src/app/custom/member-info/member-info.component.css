@@ -1,98 +1,39 @@
-.more {
-    display: none;
-}
-.full-profile-link { padding: 0 14px 16px; }
-.full-profile-link a { display: inline-flex; align-items: center; gap: 8px; color: #38694c; }
-.full-profile-link mat-icon { font-size: 18px; width: 18px; height: 18px; }
-
-.show-more {
-    background-color: #4caf50;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin-top: 10px;
-    cursor: pointer;
-}
-
-:root {
-    --info-gray-20: #DADDE1;
-}
-
-.toolbar {
-    justify-content: end;
-    background-color: white;
-}
-
-
-#relationship-checkbox {
-    padding: 10px;
-}
-
-::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix  {
-    display: inherit;
-    width: 240px !important;
-}
-
-.rangeDatePicker {
-    display: flex !important;
-    align-items: center !important;
-}
-.mat-expansion-panel-spacing {
-    margin:0px
-}
-.mat-expansion-panel-body {
-    padding: 0 17px 10px;
-}
-.mat-expansion-panel-header{
-    padding: 0 14px;
-}
-.mat-expansion-panel-header.mat-expanded {
-    height: 46px;
-}
-
-mat-panel-title {
-    font-weight: bold;
-}
-.mat-expansion-panel {
-     border-radius: 0px;
-}
-button{
-    margin: 5px;
-}
-mat-form-field {
-    display: grid;
-
-}
-.edit-form{
-    padding: 20px 20px 0px 20px;
-}
-.form-button{
-    font-size: 30px;
-}
-.list-text-info{
-    width: 100%;
-}
-.mat-card{
-    padding: 0px;
-}
-::ng-deep .mat-form-field-flex {
-    min-height: 150px !important;
-}
-.vitals{
-    padding-left: 0px;
-    font-weight: 450;
-}
-.vitals-nospace{
-    padding-left: 0px;
-    max-width: max-content;
-}
-.family-name{
-    padding-bottom: 15px;
-}
-ngx-gallery /deep/ ngx-gallery-preview {
-    transition: all 0.5s;
-}
+:host { display: block; color: #30463a; font: 14px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+.member-panel { min-height: 100%; background: #eef1f4; }
+.member-header { padding: 20px; background: linear-gradient(135deg, #e4ede3, #f4f7f0); border-bottom: 1px solid #d9e2d7; }
+.close-member { display: grid; place-items: center; align-self: flex-start; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 1px solid #d5dfd2; border-radius: 50%; color: #465e47; background: #ffffffa6; cursor: pointer; }
+.close-member mat-icon { width: 18px; height: 18px; font-size: 18px; }
+.close-member:hover { background: #fff; }
+.member-identity { display: flex; align-items: center; gap: 14px; }
+.member-portrait { width: 68px; height: 68px; flex-shrink: 0; border: 4px solid #fff; border-radius: 50%; object-fit: cover; background: #e3e9e0; box-shadow: 0 2px 8px #2b493514; }
+.member-heading { flex: 1; min-width: 0; }
+.member-heading h2 { margin: 0 0 8px; color: #274832; font: 600 20px/1.25 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.member-id { display: inline-block; max-width: 100%; padding: 2px 8px; border: 1px solid #d9e2d6; border-radius: 5px; background: #ffffff90; color: #64735e; font-size: 11px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid #496e51; outline-offset: 3px; }
+.member-body { padding: 16px 12px 24px; }
+.member-sections { display: grid; gap: 12px; }
+:host .mat-expansion-panel { margin: 0; border: 1px solid #dfe5e2; border-radius: 12px !important; box-shadow: 0 2px 4px #203d3003; background: #fff; color: #425345; }
+:host .mat-expansion-panel-header, :host .mat-expansion-panel-header.mat-expanded { height: auto; min-height: 48px; padding: 12px 16px; }
+:host mat-panel-title { display: flex; align-items: center; gap: 8px; margin: 0; color: #354f3c; font: 600 13px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+:host ::ng-deep .member-panel .mat-expansion-panel-body { padding: 0 16px 16px; }
+.section-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 20px; background: #edf2e9; color: #607258; font-size: 10px; }
+:host ::ng-deep .member-panel text-info { display: block; font-size: 13px; line-height: 1.8; color: #60705f; }
+:host ::ng-deep .member-panel text-info p { margin: 0; white-space: pre-line; }
+:host ::ng-deep .member-panel .show-more, :host ::ng-deep .member-panel #show-more { color: #386347; font-weight: 600; font-size: 12px; }
+:host ::ng-deep .member-panel .listInfo { gap: 7px; }
+:host ::ng-deep .member-panel .main-link { margin: 0; }
+:host ::ng-deep .member-panel .relationship-link { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 1px solid #e7ece4; border-radius: 9px; background: #f7f9f5; color: #3c5d42; font: inherit; font-size: 12px; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+:host ::ng-deep .member-panel button.relationship-link { cursor: pointer; }
+:host ::ng-deep .member-panel button.relationship-link:hover { background: #edf3e9; border-color: #b5c6ad; }
+:host ::ng-deep .member-panel .relationship-link img { width: 32px; height: 32px; margin: 0; border-radius: 50%; flex-shrink: 0; object-fit: cover; background: #e8ede4; }
+:host ::ng-deep .member-panel .relationship-link .relationship-name { flex: 1; min-width: 0; }
+:host ::ng-deep .member-panel .relationship-arrow { color: #7f9579; font-size: 18px; }
+:host ::ng-deep .member-panel .relationship-link:focus-visible { outline: 2px solid #496e51; outline-offset: 2px; }
+.list-text-info { width: 100%; }
+.family-name { padding-bottom: 12px; font-size: 12px; color: #73816b; }
+.vitals-details { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: baseline; gap: 10px 12px; margin: 0; font-size: 13px; line-height: 1.6; }
+.vitals-details dt { margin: 0; color: #60705f; font-weight: 500; }
+.vitals-details dd { min-width: 0; margin: 0; color: #354f3c; overflow-wrap: anywhere; }
+mat-form-field { display: grid; }
+:host ngx-gallery { max-width: 100%; }

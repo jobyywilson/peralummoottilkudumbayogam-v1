@@ -1,5 +1,7 @@
 #chartContainer{
-  background-color: #efefed;
+  background-color: #eef1f4;
+  background-image: radial-gradient(circle, #cdd5dd 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
     display: flex;
     width: 100%;
     height: 100%;
@@ -150,7 +152,7 @@ mat-drawer-content {
 }
 .memberInfo{
   box-shadow: 0 1px 2px rgb(60 64 67 / 30%), 0 2px 6px 2px rgb(60 64 67 / 15%);
-  background-color: white;
+  background-color: #eef1f4;
 }
 .mat-toolbar-row, .mat-toolbar-single-row {
   justify-content: end;
@@ -246,7 +248,7 @@ mat-drawer-content {
   justify-content: center;
   align-items: center;
   height: 100%;
-  background-color: #efefed;
+  background-color: #eef1f4;
 }
 
 .ng-select.custom.ng-select-single ::ng-deep .ng-select-container .ng-value-container .ng-input {
@@ -320,4 +322,100 @@ svg{
 .mat-card{
   border-bottom-color: #DADDE1;
   border-bottom-style: solid;
+}
+
+/* D3 inserts these cards dynamically, outside Angular's template scoping. */
+:host ::ng-deep #chartContainer .family-person {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 12px 0;
+  overflow: hidden;
+  border: 1px solid #d9dfd4;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #edf1e8 0, #f5f7f1 61px, #fffef9 61px);
+  box-shadow: 0 3px 8px rgb(40 62 43 / 7%);
+  color: #294435;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+:host ::ng-deep #chartContainer button.family-person {
+  cursor: pointer;
+  appearance: none;
+}
+
+:host ::ng-deep #chartContainer button.family-person:hover,
+:host ::ng-deep #chartContainer .family-person--highlighted {
+  border-color: var(--person-accent);
+  box-shadow: 0 0 0 2px #365b4714, 0 5px 12px rgb(40 62 43 / 12%);
+}
+
+:host ::ng-deep #chartContainer button.family-person:focus-visible {
+  outline: 3px solid var(--person-accent);
+  outline-offset: -4px;
+}
+
+:host ::ng-deep #chartContainer .family-person__portrait {
+  display: block;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  padding: 3px;
+  border: 1px solid #d8e0d4;
+  border-radius: 50%;
+  background: #fffef9;
+  box-shadow: 0 2px 5px rgb(40 62 43 / 8%);
+}
+
+:host ::ng-deep #chartContainer .family-person__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9ede5;
+}
+
+:host ::ng-deep #chartContainer .family-person__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  width: 100%;
+  margin-top: 11px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+:host ::ng-deep #chartContainer .family-person__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 29px;
+  width: calc(100% + 24px);
+  margin-top: auto;
+  border-top: 1px solid #edf0e7;
+  color: #627361;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+:host ::ng-deep #chartContainer .family-person__footer span {
+  color: var(--person-accent);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host ::ng-deep #chartContainer .family-person {
+    transition: none;
+  }
 }

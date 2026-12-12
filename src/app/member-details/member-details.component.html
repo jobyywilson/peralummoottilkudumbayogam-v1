@@ -1,7 +1,7 @@
 <main class="members-page">
   <div class="members-container">
     <header class="page-heading">
-      <div><h1>Members</h1><p class="intro">Search the family directory to view member details.</p></div>
+      <div><p class="eyebrow">Our people. Our connections.</p><h1>Family directory</h1><p class="intro">Discover the people and relationships that bring our family together.</p></div>
       <a class="tree-link" routerLink="/family-tree"><i class="fa fa-sitemap" aria-hidden="true"></i> Family tree <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
     </header>
 
@@ -26,9 +26,31 @@
     <div *ngIf="listError" role="alert" class="list-error">{{ listError }} <button type="button" (click)="loadMembers()">Try again</button></div>
     <div *ngIf="loading" class="page-state" role="status">Loading member details…</div>
     <div *ngIf="error" class="page-state" role="alert"><p>{{ error }}</p><button type="button" class="tree-link" (click)="openMember(null)">Choose another member</button></div>
-    <div *ngIf="!selectedId" class="page-state welcome-state">
-      <h2>Find a member</h2><p>Choose a name from the search above to see their details, family and photos.</p>
-    </div>
+    <section *ngIf="!selectedId" class="directory" aria-labelledby="directory-heading">
+      <div class="directory-heading">
+        <div><h2 id="directory-heading">Explore our family</h2><p>Select a member to discover their story and family connections.</p></div>
+        <span *ngIf="!listLoading && !listError" class="directory-total">{{ directory.length | number }} members</span>
+      </div>
+      <p class="browse-label">Browse by first name</p>
+      <nav class="alphabet" aria-label="Filter members by first letter">
+        <button type="button" *ngFor="let letter of alphabet" [class.active]="directoryLetter === letter" [attr.aria-pressed]="directoryLetter === letter" (click)="filterDirectory(letter)">{{ letter }}</button>
+      </nav>
+      <div *ngIf="listLoading" class="page-state" role="status">Loading the family directory…</div>
+      <div *ngIf="!listLoading && !listError" aria-live="polite" class="directory-results">
+        <div class="directory-grid">
+          <a class="directory-member" *ngFor="let person of visibleDirectory" [routerLink]="['/members', person.nodeId]">
+            <img [src]="photoFor(person.nodeId)" alt="" loading="lazy" (error)="useDefaultPhoto($event)">
+            <span class="directory-person"><strong>{{ person.name }}</strong><small>{{ person.nodeId }}</small><span class="view-profile">View profile <i class="fa fa-arrow-right" aria-hidden="true"></i></span></span>
+          </a>
+        </div>
+        <p *ngIf="!filteredDirectory.length" class="page-state">No members listed under {{ directoryLetter }}. Choose another letter or search by name above.</p>
+        <nav *ngIf="directoryPageCount > 1" class="directory-pagination" aria-label="Family directory pages">
+          <span>{{ filteredDirectory.length | number }} members · Page {{ directoryPage }} of {{ directoryPageCount }}</span>
+          <div><button type="button" (click)="changeDirectoryPage(-1)" [disabled]="directoryPage === 1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" (click)="changeDirectoryPage(1)" [disabled]="directoryPage === directoryPageCount">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
+        </nav>
+      </div>
+    </section>
+    <a *ngIf="selectedId" class="back-directory" routerLink="/members"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to directory</a>
 
     <ng-container *ngIf="member">
       <section class="profile-hero" aria-label="Member profile">

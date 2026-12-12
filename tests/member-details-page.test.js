@@ -158,3 +158,28 @@ test('missing records and failed optional sections remain usable', () => {
   assert.match(app.component.extrasError, /could not be loaded/);
   app.component.ngOnDestroy();
 });
+
+
+test('directory filters and pagination remain independent of search ranking', () => {
+  const app = setup();
+  const records = Array.from({ length: 14 }, (_, index) => ({ nodeid: `A${index}`, name: `Anna ${String(index).padStart(2, '0')}` }));
+  records.push({ nodeid: 'B', name: 'Benjamin' });
+  app.respond('/.netlify/functions/users', records);
+  assert.equal(app.component.visibleDirectory.length, 12);
+  app.component.changeDirectoryPage(-1);
+  assert.equal(app.component.directoryPage, 1);
+  app.component.changeDirectoryPage(1);
+  assert.equal(app.component.visibleDirectory.length, 3);
+  app.component.changeDirectoryPage(1);
+  assert.equal(app.component.directoryPage, 2);
+  app.component.filterDirectory('B');
+  assert.equal(app.component.directoryPage, 1);
+  assert.equal(app.component.visibleDirectory[0].name, 'Benjamin');
+  app.component.onMemberSearch('Benjamin');
+  app.component.filterDirectory('All');
+  assert.equal(app.component.visibleDirectory[0].name, 'Anna 00');
+  app.component.filterDirectory('Z');
+  assert.equal(app.component.visibleDirectory.length, 0);
+  assert.equal(app.component.directoryPageCount, 0);
+  app.component.ngOnDestroy();
+});

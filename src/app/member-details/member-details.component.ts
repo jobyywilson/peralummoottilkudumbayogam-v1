@@ -18,6 +18,11 @@ type PhotoDialog = HTMLDialogElement & { showModal(): void; close(): void };
 })
 export class MemberDetailsComponent implements OnInit, OnDestroy {
   members: any[] = [];
+  directory: any[] = [];
+  readonly alphabet = ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+  directoryLetter = 'All';
+  directoryPage = 1;
+  readonly directoryPageSize = 12;
   member: any = null;
   officeInfo: any[] = [];
   officePage = 1;
@@ -114,6 +119,8 @@ export class MemberDetailsComponent implements OnInit, OnDestroy {
     ).subscribe({
       next: records => {
         this.members = records;
+        this.directory = records;
+        this.directoryPage = 1;
       },
       error: () => {
         this.listError = 'Unable to load the member list.';
@@ -130,6 +137,30 @@ export class MemberDetailsComponent implements OnInit, OnDestroy {
         return of([] as any[]);
       })
     );
+  }
+
+  get filteredDirectory(): any[] {
+    return this.directoryLetter === 'All' ? this.directory
+      : this.directory.filter(person => person.name.toLocaleUpperCase().startsWith(this.directoryLetter));
+  }
+
+  get directoryPageCount(): number {
+    return Math.ceil(this.filteredDirectory.length / this.directoryPageSize);
+  }
+
+  get visibleDirectory(): any[] {
+    const start = (this.directoryPage - 1) * this.directoryPageSize;
+    return this.filteredDirectory.slice(start, start + this.directoryPageSize);
+  }
+
+  filterDirectory(letter: string): void {
+    this.directoryLetter = letter;
+    this.directoryPage = 1;
+  }
+
+  changeDirectoryPage(direction: number): void {
+    const next = this.directoryPage + direction;
+    if (next >= 1 && next <= this.directoryPageCount) this.directoryPage = next;
   }
 
   openMember(id: string | null): void {

@@ -1,4 +1,8 @@
 .show-more{
-    color: #00008B;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: #386347;
     cursor: pointer;
 }
