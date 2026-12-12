@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { SUPABASE_API_KEY } from './supabase.service';
 import * as moment from 'moment';
 import { combineLatest, Observable } from 'rxjs';
 import { shareReplay } from 'rxjs/operators';
@@ -32,10 +31,7 @@ export class CommonService {
   doGet(url:string){
     const apiMatch = url.match(/^\/?\.netlify\/functions\/(.+)$/);
     if (apiMatch) {
-      return this.http.get<any>(
-        'https://hzqpjqvopcevhucgazlh.supabase.co/functions/v1/family-api/' + apiMatch[1],
-        { headers: { Authorization: 'Bearer ' + SUPABASE_API_KEY, apikey: SUPABASE_API_KEY } }
-      );
+      return this.http.get<any>('/.netlify/functions/' + apiMatch[1]);
     }
     return this.http.get<any>(url);
   }

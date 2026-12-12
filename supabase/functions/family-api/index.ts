@@ -5,6 +5,7 @@ const origins = new Set([
   'https://www.peralummoottilkudumbayogam.org',
   'https://jobyywilson.github.io',
   'http://localhost:4200',
+  'http://localhost:8888',
 ]);
 
 export function encryptData(data: unknown) {
