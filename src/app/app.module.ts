@@ -35,6 +35,7 @@ import { SignUpComponent } from './auth/sign-up/sign-up.component';
 import { SignInComponent } from './auth/sign-in/sign-in.component';
 import { MemberSearchComponent } from './custom/member-search/member-search.component';
 import { NgxGalleryModule } from 'ngx-gallery-9';
+import { MemberDetailsComponent } from './member-details/member-details.component';
 
 export function fetchMemberPhotoInfo(commonService: CommonService) {
   return () => {
@@ -79,7 +80,8 @@ export function fetchMemberPhotoInfo(commonService: CommonService) {
     ListTextInfoComponent,
     SignUpComponent,
     SignInComponent,
-    MemberSearchComponent
+    MemberSearchComponent,
+    MemberDetailsComponent
     
   ],
   imports: [

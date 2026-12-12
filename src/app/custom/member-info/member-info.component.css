@@ -1,6 +1,9 @@
 .more {
     display: none;
 }
+.full-profile-link { padding: 0 14px 16px; }
+.full-profile-link a { display: inline-flex; align-items: center; gap: 8px; color: #38694c; }
+.full-profile-link mat-icon { font-size: 18px; width: 18px; height: 18px; }
 
 .show-more {
     background-color: #4caf50;

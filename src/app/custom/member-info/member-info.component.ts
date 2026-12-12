@@ -12,6 +12,7 @@ import { NgxGalleryOptions, NgxGalleryImage, NgxGalleryImageSize } from 'ngx-gal
 export class MemberInfoComponent implements OnInit{
 
   @Input() memberInfo: any;
+  @Input() standalone = false;
 
   spouseInfo : any ;
 
@@ -77,6 +78,8 @@ export class MemberInfoComponent implements OnInit{
   }
 
   init(){
+    if (!this.memberInfo) return;
+    this.childrens = [];
     let bornOn = this.memberInfo.bornOn?this.memberInfo.bornOn:'';
     let diedOn = this.memberInfo.diedOn
     this.memberInfo.formatedBornOn = this.formatDate(bornOn)
@@ -97,11 +100,10 @@ export class MemberInfoComponent implements OnInit{
     this.parents = []
     
     if(parentInfo){
-      this.memberInfo.parentFamilyName = parentInfo.primary.familyName && parentInfo.primary.familyName.family_tree_name
-      let primaryInfo = {key:parentInfo.primary.name,link:parentInfo.primary.nodeId}
-      let secondaryInfo = {key:parentInfo.secondary.name,link:parentInfo.secondary.nodeId}
-      this.parents.push(primaryInfo)
-      this.parents.push(secondaryInfo)
+      this.memberInfo.parentFamilyName = parentInfo.primary?.familyName?.family_tree_name;
+      for (const parent of [parentInfo.primary, parentInfo.secondary]) {
+        if (parent?.name) this.parents.push({key: parent.name, link: parent.nodeId});
+      }
     }
 
   }

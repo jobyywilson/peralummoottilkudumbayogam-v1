@@ -10,7 +10,8 @@
 display: flex;
 ">
                             <div style="flex-grow: 1;align-items: center;display: flex;"><img height="52"
-                                    [src]="'https://image.peralummoottilkudumbayogam.org/'+memberInfo.nodeId+'.png'"
+                                    [src]="memberInfo.profilePic || 'https://image.peralummoottilkudumbayogam.org/'+memberInfo.nodeId+'.png'"
+                                    (error)="$any($event.target).src='assets/img/user.png'"
                                     width="52" alt=""
                                     style="background-color: #ededed;border-top-left-radius: 50%;border-bottom-right-radius: 50%;flex-grow: 0;flex-shrink: 0;border-top-right-radius: 50%;border-bottom-left-radius: 50%;margin-right: 8px;">
                                 <div style="zoom: 1;">
@@ -46,7 +47,7 @@ display: flex;
                                                 style="transition-duration: .2s;opacity: 1;flex-grow: 1;flex-direction: row;min-height: 0;align-items: center;display: flex;min-width: 0;width: 100%;justify-content: center;transition-property: opacity,transform;flex-wrap: nowrap;transition-timing-function: cubic-bezier(.08,.52,.52,1);">
                                                 <div role="presentation"
                                                     style="flex-grow: 0;flex-shrink: 0;display: inline-flex;color: inherit;">
-                                                    <button mat-icon-button (click)="toggle()">
+                                                    <button *ngIf="!standalone" mat-icon-button (click)="toggle()" aria-label="Close member details">
                                                         <mat-icon>close</mat-icon>
                                                     </button>
                                                 </div>&ZeroWidthSpace;
@@ -57,6 +58,9 @@ display: flex;
                             </div>
                         </div>
                     </div>
+                </div>
+                <div *ngIf="!standalone" class="full-profile-link">
+                    <a [routerLink]="['/members', memberInfo.nodeId]">View full member page <mat-icon>open_in_new</mat-icon></a>
                 </div>
                 <mat-divider></mat-divider>
                 <!-- <mat-toolbar class="toolbar">

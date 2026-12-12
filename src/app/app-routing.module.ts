@@ -16,6 +16,7 @@ import { VenueComponent } from './venue/venue.component';
 import { SignInComponent } from './auth/sign-in/sign-in.component';
 import { SignUpComponent } from './auth/sign-up/sign-up.component';
 import { MemberSearchComponent } from './custom/member-search/member-search.component';
+import { MemberDetailsComponent } from './member-details/member-details.component';
 
 const routes: Routes = [
   { path: '',   redirectTo: '/home', pathMatch: 'full' },
@@ -33,6 +34,8 @@ const routes: Routes = [
   { path: 'office-bearers', component: OfficeBearersComponent },
   { path: 'family-tree/:id', component: FamilyTreeComponent },
   { path: 'family-tree', component: FamilyTreeComponent },
+  { path: 'members/:id', component: MemberDetailsComponent },
+  { path: 'members', component: MemberDetailsComponent },
   // { path: 'sign-in', component: SignInComponent },
   // { path: 'sign-up', component: SignUpComponent },
   // { path: 'member-search', component: MemberSearchComponent },

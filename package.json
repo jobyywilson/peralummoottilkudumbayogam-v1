@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "prestart": "node scripts/generate-content-feed.js",
-    "start": "ng serve",
+    "start": "ng serve --proxy-config proxy.conf.json",
     "prebuild": "node scripts/generate-content-feed.js",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",

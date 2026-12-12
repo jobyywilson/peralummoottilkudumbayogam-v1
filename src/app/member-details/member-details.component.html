@@ -1,0 +1,81 @@
+<main class="members-page">
+  <div class="members-container">
+    <header class="page-heading">
+      <div><h1>Members</h1><p class="intro">Search the family directory to view member details.</p></div>
+      <a class="tree-link" routerLink="/family-tree"><i class="fa fa-sitemap" aria-hidden="true"></i> Family tree <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    </header>
+
+    <div class="search-panel">
+      <div class="search-icon"><i class="fa fa-search" aria-hidden="true"></i></div>
+      <div class="member-search">
+        <label for="member-picker">Find a family member</label>
+        <ng-select labelForId="member-picker" [items]="members" bindLabel="searchLabel" bindValue="nodeId"
+          [ngModel]="selectedId" (ngModelChange)="openMember($event)" [loading]="listLoading"
+          (search)="onMemberSearch($event.term)"
+          placeholder="Search by name or member ID" notFoundText="No matching members found">
+          <ng-template ng-label-tmp let-item="item">{{ item.name }}</ng-template>
+          <ng-template ng-option-tmp let-item="item">
+            <div class="member-option">
+              <img [src]="photoFor(item.nodeId)" alt="" loading="lazy" (error)="useDefaultPhoto($event)">
+              <span class="option-details"><span class="option-name">{{ item.name }}</span><span class="member-code">{{ item.nodeId }}</span></span>
+            </div>
+          </ng-template>
+        </ng-select>
+      </div>
+    </div>
+    <div *ngIf="listError" role="alert" class="list-error">{{ listError }} <button type="button" (click)="loadMembers()">Try again</button></div>
+    <div *ngIf="loading" class="page-state" role="status">Loading member details…</div>
+    <div *ngIf="error" class="page-state" role="alert"><p>{{ error }}</p><button type="button" class="tree-link" (click)="openMember(null)">Choose another member</button></div>
+    <div *ngIf="!selectedId" class="page-state welcome-state">
+      <h2>Find a member</h2><p>Choose a name from the search above to see their details, family and photos.</p>
+    </div>
+
+    <ng-container *ngIf="member">
+      <section class="profile-hero" aria-label="Member profile">
+        <button type="button" class="portrait" (click)="openPhoto(member.profilePic, photoDialog)" [attr.aria-label]="'Enlarge photo of ' + member.memberName"><img [src]="member.profilePic" [alt]="member.memberName" (error)="useDefaultPhoto($event)"></button>
+        <div class="profile-heading"><h2>{{ member.memberName }}</h2><span class="profile-id">Member ID <span>{{ member.nodeId }}</span></span></div>
+        <a class="profile-tree" [routerLink]="['/family-tree', member.nodeId]"><i class="fa fa-sitemap" aria-hidden="true"></i> View in tree <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      </section>
+      <p *ngIf="extrasError" class="extras-error" role="status">{{ extrasError }}</p>
+      <div class="profile-grid" [class.without-sidebar]="!member.diedOn && !officeInfo.length">
+        <div class="main-column">
+          <section *ngIf="member.about" class="detail-card about-card"><h3>About</h3><p class="biography">{{ member.about }}</p></section>
+          <section class="detail-card family-card">
+            <div class="section-heading"><h3>Family</h3></div>
+            <ng-container *ngFor="let group of familyGroups">
+              <div class="relationship-group" *ngIf="group.people.length">
+                <h4>{{ group.label }} <span *ngIf="group.label !== 'Parents'" class="relationship-count">{{ group.people.length }}</span></h4>
+                <div class="relative-grid">
+                  <ng-container *ngFor="let person of group.people">
+                    <a *ngIf="person.id && !group.external; else unlinkedPerson" class="relative" [routerLink]="['/members', person.id]">
+                      <img [src]="photoFor(person.id)" alt="" loading="lazy" (error)="useDefaultPhoto($event)"><span><strong>{{ person.name }}</strong></span><i class="fa fa-angle-right" aria-hidden="true"></i>
+                    </a>
+                    <ng-template #unlinkedPerson><div class="relative"><span class="relative-placeholder"><i class="fa fa-user-o" aria-hidden="true"></i></span><span><strong>{{ person.name }}</strong><small *ngIf="group.external">{{ member.parents?.primary?.familyName?.family_tree_name || 'Extended family' }}</small></span></div></ng-template>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-container>
+            <p *ngIf="!hasFamily" class="muted">Family connections have not been added yet.</p>
+          </section>
+          <section *ngIf="galleryImages.length" class="detail-card"><h3>Photos</h3><div class="photo-grid"><button type="button" *ngFor="let photo of galleryImages" (click)="openPhoto(photo.big, photoDialog)" aria-label="Enlarge family photo"><img [src]="photo.small" alt="Family memory" loading="lazy"></button></div></section>
+        </div>
+        <aside *ngIf="member.diedOn || officeInfo.length" class="side-column">
+          <section *ngIf="member.diedOn" class="detail-card"><h3>Life details</h3><dl class="life-details"><ng-container *ngIf="member.bornOn"><dt>Born</dt><dd>{{ formatDate(member.bornOn) }}</dd></ng-container><dt>Passed away</dt><dd>{{ formatDate(member.diedOn) }}</dd><ng-container *ngIf="member.age"><dt>Age</dt><dd>{{ member.age }}</dd></ng-container><ng-container *ngIf="member.buriedAt"><dt>Resting place</dt><dd>{{ member.buriedAt }}</dd></ng-container></dl></section>
+          <section *ngIf="officeInfo.length" class="detail-card"><h3>Office positions</h3><div class="office-position" *ngFor="let office of visibleOfficePositions"><div><strong>{{ office.key }}</strong><span>{{ office.value }}</span></div></div>
+            <nav *ngIf="officePageCount > 1" class="office-pagination" aria-label="Office positions pages">
+              <button type="button" (click)="changeOfficePage(-1)" [disabled]="officePage === 1" aria-label="Previous office positions page"><i class="fa fa-angle-left" aria-hidden="true"></i></button>
+              <span aria-live="polite">{{ officePage }} / {{ officePageCount }}</span>
+              <button type="button" (click)="changeOfficePage(1)" [disabled]="officePage === officePageCount" aria-label="Next office positions page"><i class="fa fa-angle-right" aria-hidden="true"></i></button>
+            </nav>
+          </section>
+        </aside>
+      </div>
+    </ng-container>
+  </div>
+</main>
+
+<dialog #photoDialog class="photo-dialog" aria-label="Photo preview" (click)="closePhotoBackdrop($event, photoDialog)" (close)="activePhoto = ''" (document:keydown)="onPhotoKeydown($event, photoDialog)">
+  <div class="photo-toolbar"><span aria-live="polite">Photo {{ activePhotoIndex + 1 }} of {{ popupPhotos.length }}</span><button type="button" class="photo-close" (click)="closePhoto(photoDialog)" aria-label="Close photo preview" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></div>
+  <div class="photo-stage"><img *ngIf="activePhoto" [src]="activePhoto" alt="Enlarged family photo" (error)="useDefaultPhoto($event)"></div>
+  <div class="photo-navigation"><button type="button" (click)="movePhoto(-1)" [disabled]="activePhotoIndex === 0"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" (click)="movePhoto(1)" [disabled]="activePhotoIndex >= popupPhotos.length - 1">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
+</dialog>
