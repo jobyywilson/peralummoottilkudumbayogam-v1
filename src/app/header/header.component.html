@@ -6,7 +6,7 @@
       </span>
       <span class="brand-copy">
         <span class="brand-place">Kallooppara</span>
-        <span class="brand-name">Peralummoottil Kudumbayogam</span>
+        <span class="brand-name">Peralummoottil<br />Kudumbayogam</span>
       </span>
     </a>
 
@@ -24,26 +24,27 @@
 
     <nav id="primary-navigation" class="site-nav" [class.is-open]="menuOpen" aria-label="Primary navigation">
       <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenus()">Home</a>
+      <a routerLink="/family-tree" routerLinkActive="active" (click)="closeMenus()">Family tree</a>
+      <a routerLink="/gallery" routerLinkActive="active" (click)="closeMenus()">Gallery</a>
+      <a routerLink="/events/posts" routerLinkActive="active" (click)="closeMenus()">Updates</a>
 
       <div class="nav-dropdown" [class.is-open]="dropdownOpen">
         <button type="button" class="dropdown-trigger" (click)="toggleDropdown($event)" [attr.aria-expanded]="dropdownOpen">
-          Kudumbayogam
+          Our family
           <i class="fa fa-angle-down" aria-hidden="true"></i>
         </button>
         <div class="dropdown-panel">
           <a routerLink="/about" routerLinkActive="active" (click)="closeMenus()">About</a>
           <a routerLink="/history" routerLinkActive="active" (click)="closeMenus()">History</a>
+          <a routerLink="/genealogy" routerLinkActive="active" (click)="closeMenus()">Genealogy</a>
           <a routerLink="/office-bearers" routerLinkActive="active" (click)="closeMenus()">Office bearers</a>
           <a routerLink="/administration" routerLinkActive="active" (click)="closeMenus()">Administration</a>
           <a routerLink="/finance" routerLinkActive="active" (click)="closeMenus()">Finance</a>
           <a routerLink="/venue" routerLinkActive="active" (click)="closeMenus()">Venue</a>
-          <a routerLink="/family-tree" routerLinkActive="active" (click)="closeMenus()">Family tree</a>
           <a routerLink="/members" routerLinkActive="active" (click)="closeMenus()">Members</a>
-          <a routerLink="/gallery" routerLinkActive="active" (click)="closeMenus()">Gallery</a>
         </div>
       </div>
 
-      <a routerLink="/genealogy" routerLinkActive="active" (click)="closeMenus()">Genealogy</a>
       <a routerLink="/contact" routerLinkActive="active" (click)="closeMenus()">Contact</a>
     </nav>
   </div>

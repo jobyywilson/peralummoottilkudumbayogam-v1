@@ -1,24 +1,26 @@
 :host { display: block; }
 
-.site-header {
+#header.site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1000;
   height: 92px;
-  background: rgba(250, 248, 242, 0.94);
-  border-bottom: 1px solid rgba(33, 55, 42, 0.1);
+  padding: 0;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--theme-border);
+  box-shadow: none;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .header-inner {
-  width: calc(100% - 48px);
+  width: min(100% - 64px, var(--theme-width));
   height: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 24px;
 }
 
 .brand {
@@ -39,9 +41,8 @@
   flex: 0 0 auto;
   overflow: hidden;
   border-radius: 50%;
-  background: #fff;
-  border: 1px solid rgba(33, 55, 42, 0.12);
-  box-shadow: 0 8px 22px rgba(30, 55, 41, 0.08);
+  background: var(--theme-soft);
+  border: 1px solid var(--theme-border);
 }
 
 .brand-mark img {
@@ -54,29 +55,30 @@
 .brand-copy {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  line-height: 1;
 }
 
 .brand-place {
-  margin-bottom: 5px;
-  color: #a65d3b;
-  font-size: 0.7rem;
+  margin-bottom: 4px;
+  color: #42634c;
+  font-size: 0.57rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .brand-name {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-family: var(--theme-display-font);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.02;
   white-space: nowrap;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 3px;
 }
 
 .site-nav > a,
@@ -85,12 +87,13 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 12px;
+  padding: 10px;
   color: #42564b;
-  font: 600 0.88rem/1 "DM Sans", sans-serif;
+  font: 600 0.8rem/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   border: 0;
   background: transparent;
   cursor: pointer;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
@@ -103,7 +106,7 @@
   left: 12px;
   height: 2px;
   border-radius: 2px;
-  background: #b96742;
+  background: #42634c;
   transform: scaleX(0);
   transition: transform 180ms ease;
 }
@@ -176,7 +179,7 @@
 .dropdown-panel a.active {
   padding-left: 17px;
   color: #19362a;
-  background: #f2eee3;
+  background: var(--theme-soft);
 }
 
 .menu-toggle {
@@ -204,12 +207,12 @@
 .menu-toggle.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 1030px) {
-  .site-header { height: 76px; }
+  #header.site-header { height: 76px; }
   .header-inner { width: calc(100% - 32px); }
   .brand-mark { width: 48px; height: 48px; }
   .brand-mark img { width: 42px; height: 42px; }
   .brand-name { font-size: 1.16rem; }
-  .brand-place { font-size: 0.62rem; }
+  .brand-place { font-size: 0.53rem; }
   .menu-toggle { display: block; }
 
   .site-nav {
@@ -223,7 +226,7 @@
     align-items: stretch;
     flex-direction: column;
     overflow-y: auto;
-    background: rgba(250, 248, 242, 0.99);
+    background: rgba(255, 255, 255, 0.99);
     border-bottom: 1px solid rgba(33, 55, 42, 0.12);
     box-shadow: 0 22px 40px rgba(27, 48, 36, 0.12);
   }
@@ -258,11 +261,17 @@
 }
 
 @media (max-width: 520px) {
-  .header-inner { width: calc(100% - 16px); gap: 8px; }
-  .brand { gap: 6px; }
-  .brand-mark { width: 34px; height: 34px; }
-  .brand-mark img { width: 30px; height: 30px; }
-  .brand-name { font-size: clamp(0.8125rem, calc(5vw - 3px), 1.125rem); letter-spacing: -0.15px; white-space: nowrap; }
-  .brand-place { margin-bottom: 3px; font-size: 0.55rem; }
-  .menu-toggle { width: 36px; height: 40px; padding: 8px; flex-shrink: 0; }
+  .header-inner { width: calc(100% - 32px); gap: 12px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 42px; height: 42px; }
+  .brand-mark img { width: 36px; height: 36px; }
+  .brand-name { font-size: clamp(0.875rem, 4.2vw, 1rem); letter-spacing: -0.3px; }
+  .brand-copy { min-width: 0; }
+  .brand-place { margin-bottom: 3px; font-size: 0.48rem; }
+  .menu-toggle { width: 42px; height: 42px; padding: 10px; flex-shrink: 0; background: transparent; }
+}
+
+.brand:focus-visible, .menu-toggle:focus-visible, .site-nav a:focus-visible, .dropdown-trigger:focus-visible {
+  outline: 2px solid #42634c;
+  outline-offset: 3px;
 }

@@ -1,6 +1,17 @@
 <main class="home-page">
-  <section class="hero" aria-label="Our family branches">
-    <img class="hero-image" src="assets/img/slide/family-tree-repaired.png" width="1774" height="887" fetchpriority="high" alt="The branches of the Peralummoottil family tree" />
+  <section class="hero" aria-labelledby="home-heading">
+    <div class="hero-art">
+      <img class="hero-image" src="assets/img/slide/family-tree-repaired.png" width="1774" height="887" fetchpriority="high" alt="The branches of the Peralummoottil family tree" />
+    </div>
+    <div class="page-shell hero-content">
+        <p class="eyebrow">Connected by our roots</p>
+        <h1 id="home-heading"><span>Our roots.</span> <em>Our people.</em> <span>Our story.</span></h1>
+        <p class="hero-copy">Celebrating generations of family, together.</p>
+        <div class="hero-actions">
+          <a routerLink="/family-tree" class="button button-primary">Family tree <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+          <a routerLink="/home" fragment="story" class="text-link">Our history</a>
+        </div>
+    </div>
   </section>
 
   <section class="heritage-strip" aria-label="Family highlights">
@@ -37,9 +48,9 @@
       <div class="story-content">
         <p class="eyebrow dark">A shared heritage</p>
         <h2>One family,<br /><em>many generations.</em></h2>
-        <p class="story-lead">Peralummoottil Kudumbayogam brings together the descendants of Thommy of the Karavadesseril branch of Pakalomattom Tharavadu.</p>
-        <p>Arriving from Kuravilangad around 1700, Thommy settled at Vellikkara in Kallooppara. From those roots, our family has flourished across Central Travancore and far beyond—united by memory, kinship and a commitment to future generations.</p>
-        <a routerLink="/about" class="text-link">Read our complete history <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
+        <p class="story-lead">From Vellikkara to the world, our story continues through each generation.</p>
+        <p>Our roots trace back to Thommy of the Karavadesseril branch of Pakalomattom Tharavadu, who settled in Kallooppara around 1700. Today, we carry that shared heritage forward, together.</p>
+        <a routerLink="/history" class="text-link">Read our family story <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -52,19 +63,19 @@
         <p>Find the people, places and memories that keep our family connected.</p>
       </div>
       <div class="quick-links-grid">
-        <a routerLink="/genealogy" class="quick-link-card">
-          <span class="quick-icon"><i class="fa fa-sitemap" aria-hidden="true"></i></span>
-          <span class="quick-copy"><strong>Genealogy</strong><small>Trace our ancestry</small></span>
-          <i class="fa fa-arrow-right card-arrow" aria-hidden="true"></i>
-        </a>
         <a routerLink="/gallery" class="quick-link-card">
           <span class="quick-icon"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-          <span class="quick-copy"><strong>Gallery</strong><small>Revisit shared memories</small></span>
+          <span class="quick-copy"><strong>Family gallery</strong><small>Revisit shared memories</small></span>
           <i class="fa fa-arrow-right card-arrow" aria-hidden="true"></i>
         </a>
-        <a routerLink="/office-bearers" class="quick-link-card">
+        <a routerLink="/events/posts" class="quick-link-card">
+          <span class="quick-icon"><i class="fa fa-calendar-o" aria-hidden="true"></i></span>
+          <span class="quick-copy"><strong>News &amp; events</strong><small>Keep up with our community</small></span>
+          <i class="fa fa-arrow-right card-arrow" aria-hidden="true"></i>
+        </a>
+        <a routerLink="/members" class="quick-link-card">
           <span class="quick-icon"><i class="fa fa-users" aria-hidden="true"></i></span>
-          <span class="quick-copy"><strong>Leadership</strong><small>Meet our office bearers</small></span>
+          <span class="quick-copy"><strong>Meet our family</strong><small>Find a familiar face</small></span>
           <i class="fa fa-arrow-right card-arrow" aria-hidden="true"></i>
         </a>
       </div>

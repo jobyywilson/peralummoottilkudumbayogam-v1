@@ -1,4 +1,9 @@
-<main id="main">
+<main id="main" class="standard-page update-detail-page">
+    <header class="content-page-heading">
+      <p class="theme-eyebrow">Our family updates</p>
+      <h1>{{ data.title || 'Family updates' }}</h1>
+      <a [routerLink]="['/events', type]">Back to {{ type === 'obituaries' ? 'remembrances' : 'news & events' }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+    </header>
 
     <!-- ======= Blog Page ======= -->
     <div class="blog-page area-padding">
@@ -11,7 +16,7 @@
                   <article class="blog-post-wrapper">
 
                     <div class="post-information">
-                      <h2>{{data.title}}</h2>
+
                       <div class="post-thumbnail">
                           <img *ngIf="type=='posts'"  [src]="data.featuredImage" alt="" />
                           <img *ngIf="type=='obituaries'" class="obituaries-image" [src]="data.featuredImage" alt="" />
@@ -33,9 +38,9 @@
                                 </div>
                               </div>
                             </div>
-                    
+
                             <div  class="row awesome-project-content portfolio-container">
-                    
+
                               <!-- portfolio-item start -->
                               <div class="col-md-4 col-sm-4 col-xs-12 portfolio-item filter-app portfolio-item" *ngFor="let imageInfo  of data.galleryImages">
                                 <div class="single-awesome-project">
@@ -44,7 +49,7 @@
                                     <div class="add-actions text-center">
                                       <div class="project-dec">
                                         <a class="glightbox" data-gallery="myGallery" [href]="imageInfo">
-                                          
+
                                         </a>
                                       </div>
                                     </div>
@@ -52,7 +57,7 @@
                                 </div>
                               </div>
                               <!-- portfolio-item end -->
-                    
+
                             </div>
                           </div>
                         </div>
@@ -62,7 +67,7 @@
                   <!-- single-blog end -->
                 </div>
               </div>
-        
+
           </div>
           <div class="col-lg-4 col-md-4">
             <div class="page-head-blog">
@@ -83,7 +88,7 @@
                         <p><a *ngIf="type=='obituaries'" [href]="post.url">{{post.title}} ({{post.age}})</a></p>
                       </div>
                     </div>
-                  
+
                   </div>
                 </div>
               </div>

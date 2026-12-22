@@ -29,11 +29,11 @@
     <section *ngIf="!selectedId" class="directory" aria-labelledby="directory-heading">
       <div class="directory-heading">
         <div><h2 id="directory-heading">Explore our family</h2><p>Select a member to discover their story and family connections.</p></div>
-        <span *ngIf="!listLoading && !listError" class="directory-total">{{ directory.length | number }} members</span>
+        <span *ngIf="!listLoading && !listError" class="directory-total">{{ filteredDirectory.length | number }} members</span>
       </div>
-      <p class="browse-label">Browse by first name</p>
-      <nav class="alphabet" aria-label="Filter members by first letter">
-        <button type="button" *ngFor="let letter of alphabet" [class.active]="directoryLetter === letter" [attr.aria-pressed]="directoryLetter === letter" (click)="filterDirectory(letter)">{{ letter }}</button>
+      <p class="browse-label">Browse by sakha</p>
+      <nav class="sakha-filters" aria-label="Filter members by sakha">
+        <button type="button" *ngFor="let sakha of sakhas" [class.active]="directorySakha === sakha.code" [attr.aria-pressed]="directorySakha === sakha.code" (click)="filterDirectory(sakha.code)">{{ sakha.name }} <span *ngIf="!listLoading && !listError" class="sakha-count">{{ sakhaCount(sakha.code) | number }}</span></button>
       </nav>
       <div *ngIf="listLoading" class="page-state" role="status">Loading the family directory…</div>
       <div *ngIf="!listLoading && !listError" aria-live="polite" class="directory-results">
@@ -43,7 +43,7 @@
             <span class="directory-person"><strong>{{ person.name }}</strong><small>{{ person.nodeId }}</small><span class="view-profile">View profile <i class="fa fa-arrow-right" aria-hidden="true"></i></span></span>
           </a>
         </div>
-        <p *ngIf="!filteredDirectory.length" class="page-state">No members listed under {{ directoryLetter }}. Choose another letter or search by name above.</p>
+        <p *ngIf="!filteredDirectory.length" class="page-state">No members listed in this sakha. Choose another sakha or search by name above.</p>
         <nav *ngIf="directoryPageCount > 1" class="directory-pagination" aria-label="Family directory pages">
           <span>{{ filteredDirectory.length | number }} members · Page {{ directoryPage }} of {{ directoryPageCount }}</span>
           <div><button type="button" (click)="changeDirectoryPage(-1)" [disabled]="directoryPage === 1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" (click)="changeDirectoryPage(1)" [disabled]="directoryPage === directoryPageCount">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>

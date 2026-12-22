@@ -4,3 +4,9 @@
 
 [functions]
   directory = "functions/"
+
+[dev]
+  command = "npm start"
+  targetPort = 4200
+  port = 8888
+  framework = "#custom"

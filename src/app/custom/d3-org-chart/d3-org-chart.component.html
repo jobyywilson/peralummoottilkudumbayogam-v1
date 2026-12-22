@@ -3,8 +3,8 @@
 
 
 
-<mat-drawer-container hasBackdrop="false">
-  <mat-drawer  class="memberInfo" #drawer mode="side">
+<mat-drawer-container [hasBackdrop]="isMobile">
+  <mat-drawer class="memberInfo" #drawer [mode]="isMobile ? 'over' : 'side'" (openedChange)="isSideMenuOpened = $event">
     
 
       <div *ngIf="selectedMemberToView==null" class="spinner-container">

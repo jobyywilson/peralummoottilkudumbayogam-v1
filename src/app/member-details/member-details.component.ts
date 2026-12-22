@@ -19,8 +19,20 @@ type PhotoDialog = HTMLDialogElement & { showModal(): void; close(): void };
 export class MemberDetailsComponent implements OnInit, OnDestroy {
   members: any[] = [];
   directory: any[] = [];
-  readonly alphabet = ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
-  directoryLetter = 'All';
+  // A–H are the sakha codes in the existing member IDs, verified against
+  // the branch founders (2A–2H) and the family's genealogy.
+  readonly sakhas = [
+    { code: 'All', name: 'All sakhas' },
+    { code: 'A', name: 'Vellikkara' },
+    { code: 'B', name: 'Karavadasseril' },
+    { code: 'C', name: 'Cheriyaveloor' },
+    { code: 'D', name: 'Puthenpura' },
+    { code: 'E', name: 'Kunnumpurathu' },
+    { code: 'F', name: 'Vazhuvelil' },
+    { code: 'G', name: 'Peralummoottil Kudumbam' },
+    { code: 'H', name: 'Pynummoottil' }
+  ];
+  directorySakha = 'All';
   directoryPage = 1;
   readonly directoryPageSize = 12;
   member: any = null;
@@ -112,7 +124,7 @@ export class MemberDetailsComponent implements OnInit, OnDestroy {
           const nodeId = record.nodeid || record.nodeId;
           const name = typeof record.name === 'string' && record.name.trim()
             ? record.name.trim() : 'Unnamed member';
-          return { nodeId, name, searchLabel: `${name} ${nodeId}` };
+          return { nodeId, name, sakhaCode: this.getSakhaCode(nodeId), searchLabel: `${name} ${nodeId}` };
         }).sort((a: any, b: any) => a.name.localeCompare(b.name))),
       takeUntil(this.destroyed$),
       finalize(() => { this.listLoading = false; })
@@ -140,8 +152,17 @@ export class MemberDetailsComponent implements OnInit, OnDestroy {
   }
 
   get filteredDirectory(): any[] {
-    return this.directoryLetter === 'All' ? this.directory
-      : this.directory.filter(person => person.name.toLocaleUpperCase().startsWith(this.directoryLetter));
+    return this.directorySakha === 'All' ? this.directory
+      : this.directory.filter(person => person.sakhaCode === this.directorySakha);
+  }
+
+  getSakhaCode(nodeId: string): string {
+    return nodeId.trim().match(/^\d+([A-H])(?:-|S\d*$|$)/i)?.[1].toUpperCase() || '';
+  }
+
+  sakhaCount(code: string): number {
+    return code === 'All' ? this.directory.length
+      : this.directory.filter(person => person.sakhaCode === code).length;
   }
 
   get directoryPageCount(): number {
@@ -153,8 +174,8 @@ export class MemberDetailsComponent implements OnInit, OnDestroy {
     return this.filteredDirectory.slice(start, start + this.directoryPageSize);
   }
 
-  filterDirectory(letter: string): void {
-    this.directoryLetter = letter;
+  filterDirectory(sakha: string): void {
+    this.directorySakha = sakha;
     this.directoryPage = 1;
   }
 

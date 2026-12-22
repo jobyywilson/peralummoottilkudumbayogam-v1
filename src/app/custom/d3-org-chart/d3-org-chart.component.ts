@@ -4,6 +4,7 @@ import {
   OnInit,
   Input,
   ViewChild,
+  HostListener,
   ElementRef
 } from '@angular/core';
 import { OrgChart } from 'd3-org-chart';
@@ -31,23 +32,24 @@ export class D3OrgChartComponent implements OnInit, OnChanges {
   selectedMemberOfficeDetails: any = [];
   previousNodeId: any;
   isSideMenuOpened: boolean = false;
+  isMobile = false;
   chart: any;
   private hasRendered = false;
   term: string = '';
   previousSearchedMemberId : string = ''
   isRemovedEventList: boolean = false;
   constructor(private imageService: ImageService, private commonService: CommonService, private cryptoService: CryptoService) {
-    try {
-      this.drawer.toggle();
-    } catch (err) {
-
-    }
-
   }
 
 
   ngOnInit() {
+    this.updateDrawerMode();
+  }
 
+  @HostListener('window:resize')
+  updateDrawerMode() {
+    // A full-width side drawer leaves the chart with no drawable viewport.
+    this.isMobile = window.matchMedia('(max-width: 500px)').matches;
   }
  
 
@@ -498,16 +500,13 @@ export class D3OrgChartComponent implements OnInit, OnChanges {
 
 
   toogleSideNav() {
-    if (!this.isSideMenuOpened) {
-      this.drawer.toggle();
-      this.isSideMenuOpened = true;
-    }
-
+    this.isSideMenuOpened = true;
+    this.drawer.open();
   }
 
   closeSideNav() {
     this.isSideMenuOpened = false;
-    this.drawer.toggle();
+    this.drawer.close();
   }
 
   prepareMemberDataToViewByID(memberId: any, isSpouse: boolean) {

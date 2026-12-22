@@ -160,10 +160,10 @@ test('missing records and failed optional sections remain usable', () => {
 });
 
 
-test('directory filters and pagination remain independent of search ranking', () => {
+test('sakha filters reset pagination and remain independent of search ranking', () => {
   const app = setup();
-  const records = Array.from({ length: 14 }, (_, index) => ({ nodeid: `A${index}`, name: `Anna ${String(index).padStart(2, '0')}` }));
-  records.push({ nodeid: 'B', name: 'Benjamin' });
+  const records = Array.from({ length: 14 }, (_, index) => ({ nodeid: `3A-${index + 1}`, name: `Anna ${String(index).padStart(2, '0')}` }));
+  records.push({ nodeid: '3B-1', name: 'Benjamin' });
   app.respond('/.netlify/functions/users', records);
   assert.equal(app.component.visibleDirectory.length, 12);
   app.component.changeDirectoryPage(-1);
@@ -178,8 +178,34 @@ test('directory filters and pagination remain independent of search ranking', ()
   app.component.onMemberSearch('Benjamin');
   app.component.filterDirectory('All');
   assert.equal(app.component.visibleDirectory[0].name, 'Anna 00');
-  app.component.filterDirectory('Z');
+  app.component.filterDirectory('H');
   assert.equal(app.component.visibleDirectory.length, 0);
   assert.equal(app.component.directoryPageCount, 0);
+  app.component.ngOnDestroy();
+});
+
+test('all eight sakhas use member ID codes rather than first names, including lowercase IDs', () => {
+  const app = setup();
+  const codes = 'ABCDEFGH'.split('');
+  app.respond('/.netlify/functions/users', [
+    ...codes.map(code => ({ nodeid: `10${code}-1.2.1`, name: `Anna ${code}` })),
+    { nodeid: '9b-2.1', name: 'Zachary' },
+    { nodeid: '1X', name: 'Shared ancestor' }
+  ]);
+  assert.equal(app.component.sakhas.length, 9);
+  assert.equal(app.component.sakhaCount('All'), 10);
+  for (const code of codes) {
+    app.component.filterDirectory(code);
+    assert.ok(app.component.filteredDirectory.every(person => person.sakhaCode === code));
+    assert.equal(app.component.filteredDirectory.length, code === 'B' ? 2 : 1);
+    assert.equal(app.component.sakhaCount(code), code === 'B' ? 2 : 1);
+  }
+  assert.equal(app.component.getSakhaCode('2A'), 'A');
+  assert.equal(app.component.getSakhaCode('10CS2'), 'C');
+  assert.equal(app.component.getSakhaCode('10C-1.2S1'), 'C');
+  assert.equal(app.component.getSakhaCode('1X'), '');
+  assert.equal(app.component.getSakhaCode('ABC'), '');
+  app.component.filterDirectory('All');
+  assert.ok(app.component.filteredDirectory.some(person => person.nodeId === '1X'));
   app.component.ngOnDestroy();
 });
